@@ -117,7 +117,7 @@ Varying one while fixing the other shows which source drives the variance.
 
 Fill in and verify before citing:
 
-- Allen-Zhu & Li, *Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws* (2024)
+- Allen-Zhu & Li, *Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws* (2024), [arXiv:2404.05405](https://arxiv.org/abs/2404.05405)
 - Morris et al., *How Much Do Language Models Memorize?* (2025)
 - Frankle & Carbin, *The Lottery Ticket Hypothesis* (2019)
 
