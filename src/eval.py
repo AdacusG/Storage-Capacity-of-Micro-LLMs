@@ -51,3 +51,24 @@ def evaluate(model, tokens: torch.Tensor, prompt_len: int, V: int, batch_size: i
         "fraction_of_max": bits_stored / max_bits if max_bits > 0 else 0.0,
         "recall": recalled / N,
     }
+
+
+@torch.no_grad()
+def per_token_nll(model, tokens: torch.Tensor, prompt_len: int, batch_size: int = 4096):
+    """Teacher-forced NLL and greedy correctness of every value token, in eval mode.
+
+    Returns CPU tensors of shape [N, value_len]: NLL in nats (float32) and
+    argmax == target flags (bool). Summing a row's NLL gives that fact's NLL
+    from per_fact_nll, and a row that is all True is an exactly recalled fact.
+    """
+    was_training = model.training
+    model.eval()
+    nlls, correct = [], []
+    for start in range(0, len(tokens), batch_size):
+        batch = tokens[start : start + batch_size]
+        logits = model(batch[:, :-1])[:, prompt_len - 1 :]
+        targets = batch[:, prompt_len:]
+        nlls.append(F.cross_entropy(logits.transpose(1, 2), targets, reduction="none").float().cpu())
+        correct.append((logits.argmax(dim=-1) == targets).cpu())
+    model.train(was_training)
+    return torch.cat(nlls), torch.cat(correct)
