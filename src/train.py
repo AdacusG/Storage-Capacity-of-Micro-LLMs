@@ -28,7 +28,7 @@ from pathlib import Path
 import torch
 
 from data import DEFAULT_KEY_LEN, make_facts, make_fresh_facts, shuffle_values
-from eval import encode_facts, evaluate, per_fact_nll
+from eval import encode_facts, evaluate, per_fact_nll, per_token_nll
 from model import MicroTransformer, ModelConfig, count_params
 from tokenizers import CharTokenizer
 
@@ -59,6 +59,8 @@ class TrainConfig:
     # convergence
     target_recall: float = 0.99
     max_epochs: int = 200
+    # logging
+    fact_log_every: int = 0  # > 0: log every fact's per-character NLL every this many epochs, and at the end
     device: str = "auto"  # "auto" picks cuda, then xpu, then cpu
 
 
@@ -128,6 +130,18 @@ def train(cfg: TrainConfig, verbose: bool = False) -> dict:
 
     # Epoch 0 is the untrained model: bits_stored should be ~0 (metrics.md section 7).
     history = [measure(0, None)]
+    # Per-fact, per-character snapshots for the partial-knowledge analysis.
+    # Evaluation only, so training is unchanged whether or not this is on.
+    fact_log: dict[str, list] = {"epochs": [], "nll": [], "correct": []}
+
+    def log_facts(epoch: int) -> None:
+        nll, correct = per_token_nll(model, tokens, prompt_len)
+        fact_log["epochs"].append(epoch)
+        fact_log["nll"].append(nll)
+        fact_log["correct"].append(correct)
+
+    if cfg.fact_log_every > 0:
+        log_facts(0)
     success = False
     start_time = time.time()
     for epoch in range(1, cfg.max_epochs + 1):
@@ -146,14 +160,18 @@ def train(cfg: TrainConfig, verbose: bool = False) -> dict:
             loss_nats += nll.detach().sum().item()
 
         history.append(measure(epoch, loss_nats / cfg.N / math.log(2)))
+        if cfg.fact_log_every > 0 and epoch % cfg.fact_log_every == 0:
+            log_facts(epoch)
         if history[-1]["recall"] >= cfg.target_recall:
             success = True
             break
 
     final = history[-1]
+    if cfg.fact_log_every > 0 and fact_log["epochs"][-1] != final["epoch"]:
+        log_facts(final["epoch"])
     fresh = make_fresh_facts(dataset, cfg.data_seed + 1)
     fresh_eval = evaluate(model, encode_facts(fresh, tokenizer, device), prompt_len, cfg.V)
-    return {
+    result = {
         "config": asdict(cfg),
         "device": str(device),
         "num_params": num_params,
@@ -178,6 +196,14 @@ def train(cfg: TrainConfig, verbose: bool = False) -> dict:
         "train_seconds": time.time() - start_time,
         "history": history,
     }
+    if cfg.fact_log_every > 0:
+        result["fact_log"] = {
+            "epochs": torch.tensor(fact_log["epochs"]),
+            "nll": torch.stack(fact_log["nll"]),  # [snapshots, N, value_len], nats
+            "correct": torch.stack(fact_log["correct"]),  # [snapshots, N, value_len]
+            "value_ids": torch.tensor([f.value_id for f in dataset]),
+        }
+    return result
 
 
 def main() -> None:
@@ -192,11 +218,15 @@ def main() -> None:
     out = args.pop("out")
 
     result = train(TrainConfig(**args), verbose=True)
+    fact_log = result.pop("fact_log", None)
     summary = {k: v for k, v in result.items() if k not in ("history", "config")}
     print(json.dumps(summary, indent=2))
     if out is not None:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(result, indent=2))
+        if fact_log is not None:
+            # Tensors are too large for the JSON; saved next to it.
+            torch.save(fact_log, out.with_suffix(".facts.pt"))
 
 
 if __name__ == "__main__":
