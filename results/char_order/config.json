@@ -1,0 +1,27 @@
+{
+  "name": "char_order",
+  "description": "Character-order study at d_model 36, init seeds 0-2, data seed 0, 1000 epochs. Normal runs match per_fact_log and save weights every 100 epochs for the wrong-first-character test; reversed runs write every value backwards to check whether the second position or the second character is learned first.",
+  "base": {
+    "N": 10000,
+    "V": 676,
+    "n_layer": 2,
+    "n_head": 2,
+    "d_model": 36,
+    "max_epochs": 1000,
+    "target_recall": 0.99,
+    "fact_log_every": 100,
+    "save_models": true
+  },
+  "grid": {
+    "reverse_values": [
+      false,
+      true
+    ]
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seed_mode": "init"
+}

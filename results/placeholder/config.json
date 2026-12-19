@@ -1,0 +1,21 @@
+{
+  "name": "placeholder",
+  "description": "Character-order study, Test C: the second value character is predicted from the key and a fixed placeholder token instead of the true first character. Same settings and seeds as the normal runs in char_order (d_model 36, init seeds 0-2, data seed 0, 1000 epochs, per-fact logging every 100 epochs), which serve as the comparison. Prediction if the narrower lookup explains the effect: no preferred order, second character slows to the first's pace.",
+  "base": {
+    "N": 10000,
+    "V": 676,
+    "n_layer": 2,
+    "n_head": 2,
+    "d_model": 36,
+    "max_epochs": 1000,
+    "target_recall": 0.99,
+    "fact_log_every": 100,
+    "placeholder_first": true
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "seed_mode": "init"
+}

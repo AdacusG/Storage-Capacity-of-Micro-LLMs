@@ -215,6 +215,18 @@ def shuffle_values(dataset: FactDataset, seed: int) -> FactDataset:
     return replace(dataset, facts=facts)
 
 
+def reverse_values(dataset: FactDataset) -> FactDataset:
+    """Write every value backwards, keeping the keys and value ids.
+
+    For the character-order study: the character that was predicted second
+    is now predicted first, so an effect that follows the position rather
+    than the character shows up unchanged.
+    """
+    values = tuple(v[::-1] for v in dataset.values)
+    facts = tuple(Fact(f.key, values[f.value_id], f.value_id) for f in dataset.facts)
+    return replace(dataset, facts=facts, values=values)
+
+
 def _check_alphabet(alphabet: str) -> None:
     if not alphabet:
         raise ValueError("alphabet must be non-empty")

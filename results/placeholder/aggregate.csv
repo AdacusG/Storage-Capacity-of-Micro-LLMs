@@ -1,0 +1,2 @@
+num_params,seeds,max_bits,bits_mean,bits_std,bits_min,bits_max,bits_per_param_mean,recall_mean,success_rate,success_ci_low,success_ci_high,epochs_to_target,fresh_bits_max
+33480,3,94008.79436282183,55024.60995635479,41.10096811424855,54980.39880434223,55061.65943105653,1.6435068684693785,0.444,0.0,0.0,0.5615060804490177,cap cap cap,0.0

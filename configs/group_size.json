@@ -1,0 +1,18 @@
+{
+  "name": "group_size",
+  "description": "Does a narrower lookup make the second value character easier? The first character uses k = V/26 letters (2, 4, 8, 26) while the second always uses all 26, so about N/k facts share each first character. d_model 36, init seeds 0-2, data seed 0, 1000 epochs, per-fact logging every 50 epochs. Prediction: fewer first-character letters (bigger groups) -> second character learned more slowly.",
+  "base": {
+    "N": 10000,
+    "n_layer": 2,
+    "n_head": 2,
+    "d_model": 36,
+    "max_epochs": 1000,
+    "target_recall": 0.99,
+    "fact_log_every": 50
+  },
+  "grid": {
+    "V": [52, 104, 208, 676]
+  },
+  "seeds": [0, 1, 2],
+  "seed_mode": "init"
+}

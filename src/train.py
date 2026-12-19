@@ -26,11 +26,38 @@ from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
 import torch
+import torch.nn as nn
 
-from data import DEFAULT_KEY_LEN, make_facts, make_fresh_facts, shuffle_values
+from data import DEFAULT_KEY_LEN, make_facts, make_fresh_facts, reverse_values, shuffle_values
 from eval import encode_facts, evaluate, per_fact_nll, per_token_nll
 from model import MicroTransformer, ModelConfig, count_params
 from tokenizers import CharTokenizer
+
+
+# Token fed in place of the first value character when placeholder_first is on.
+# Not in any key or value alphabet, so it carries no information.
+PLACEHOLDER = "_"
+
+
+class PlaceholderInput(nn.Module):
+    """Feeds the model a fixed token instead of the token at `position`.
+
+    Only the input changes: targets stay the true characters, and positions
+    before `position` (including the one that predicts it) are unaffected
+    because attention is causal.
+    """
+
+    def __init__(self, model: nn.Module, position: int, token_id: int):
+        super().__init__()
+        self.model = model
+        self.position = position
+        self.token_id = token_id
+
+    def forward(self, idx: torch.Tensor) -> torch.Tensor:
+        if idx.shape[1] > self.position:
+            idx = idx.clone()
+            idx[:, self.position] = self.token_id
+        return self.model(idx)
 
 
 @dataclass(frozen=True)
@@ -39,6 +66,8 @@ class TrainConfig:
     N: int = 1000
     V: int = 100
     key_len: int = DEFAULT_KEY_LEN
+    reverse_values: bool = False  # write values backwards (character-order study)
+    placeholder_first: bool = False  # hide the first value character from later positions (character-order study)
     # seeds
     init_seed: int = 0
     data_seed: int = 0
@@ -61,6 +90,7 @@ class TrainConfig:
     max_epochs: int = 200
     # logging
     fact_log_every: int = 0  # > 0: log every fact's per-character NLL every this many epochs, and at the end
+    save_models: bool = False  # with fact_log_every: also save the model weights at each snapshot
     device: str = "auto"  # "auto" picks cuda, then xpu, then cpu
 
 
@@ -90,7 +120,9 @@ def train(cfg: TrainConfig, verbose: bool = False) -> dict:
     dataset = make_facts(cfg.N, cfg.V, cfg.data_seed, key_len=cfg.key_len)
     if cfg.shuffle_seed >= 0:
         dataset = shuffle_values(dataset, cfg.shuffle_seed)
-    tokenizer = CharTokenizer(dataset.chars)
+    if cfg.reverse_values:
+        dataset = reverse_values(dataset)
+    tokenizer = CharTokenizer(dataset.chars + PLACEHOLDER if cfg.placeholder_first else dataset.chars)
     tokens = encode_facts(dataset, tokenizer, device)
     prompt_len = len(tokenizer.encode(dataset[0].prompt))
     order_rng = torch.Generator().manual_seed(cfg.data_seed)
@@ -109,6 +141,8 @@ def train(cfg: TrainConfig, verbose: bool = False) -> dict:
         )
     ).to(device)
     num_params, num_params_non_embedding = count_params(model)
+    # `net` is what gets trained and evaluated; `model` is the weights.
+    net = PlaceholderInput(model, prompt_len, tokenizer.encode(PLACEHOLDER)[0]) if cfg.placeholder_first else model
     optimizer = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
     steps_per_epoch = math.ceil(cfg.N / cfg.batch_size)
     scheduler = torch.optim.lr_scheduler.LambdaLR(
@@ -120,7 +154,7 @@ def train(cfg: TrainConfig, verbose: bool = False) -> dict:
 
     def measure(epoch: int, train_loss_bits: float | None) -> dict:
         row = {"epoch": epoch, "train_loss_bits": train_loss_bits, "lr": optimizer.param_groups[0]["lr"]}
-        row.update(evaluate(model, tokens, prompt_len, cfg.V))
+        row.update(evaluate(net, tokens, prompt_len, cfg.V))
         if verbose:
             print(
                 f"epoch {epoch:3d}  recall {row['recall']:.4f}  "
@@ -135,24 +169,28 @@ def train(cfg: TrainConfig, verbose: bool = False) -> dict:
     fact_log: dict[str, list] = {"epochs": [], "nll": [], "correct": []}
 
     def log_facts(epoch: int) -> None:
-        nll, correct = per_token_nll(model, tokens, prompt_len)
+        nll, correct = per_token_nll(net, tokens, prompt_len)
         fact_log["epochs"].append(epoch)
         fact_log["nll"].append(nll)
         fact_log["correct"].append(correct)
+        if cfg.save_models:
+            fact_log.setdefault("model_states", []).append(
+                {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            )
 
     if cfg.fact_log_every > 0:
         log_facts(0)
     success = False
     start_time = time.time()
     for epoch in range(1, cfg.max_epochs + 1):
-        model.train()
+        net.train()
         order = torch.randperm(cfg.N, generator=order_rng).to(device)
         loss_nats = 0.0
         for start in range(0, cfg.N, cfg.batch_size):
             batch = tokens[order[start : start + cfg.batch_size]]
             # Same objective as the metric: value tokens only, so no capacity
             # is spent modelling the random keys.
-            nll, _ = per_fact_nll(model, batch, prompt_len)
+            nll, _ = per_fact_nll(net, batch, prompt_len)
             optimizer.zero_grad(set_to_none=True)
             nll.mean().backward()
             optimizer.step()
@@ -170,7 +208,9 @@ def train(cfg: TrainConfig, verbose: bool = False) -> dict:
     if cfg.fact_log_every > 0 and fact_log["epochs"][-1] != final["epoch"]:
         log_facts(final["epoch"])
     fresh = make_fresh_facts(dataset, cfg.data_seed + 1)
-    fresh_eval = evaluate(model, encode_facts(fresh, tokenizer, device), prompt_len, cfg.V)
+    if cfg.reverse_values:
+        fresh = reverse_values(fresh)
+    fresh_eval = evaluate(net, encode_facts(fresh, tokenizer, device), prompt_len, cfg.V)
     result = {
         "config": asdict(cfg),
         "device": str(device),
@@ -203,6 +243,8 @@ def train(cfg: TrainConfig, verbose: bool = False) -> dict:
             "correct": torch.stack(fact_log["correct"]),  # [snapshots, N, value_len]
             "value_ids": torch.tensor([f.value_id for f in dataset]),
         }
+        if cfg.save_models:
+            result["fact_log"]["model_states"] = fact_log["model_states"]
     return result
 
 
@@ -219,6 +261,7 @@ def main() -> None:
 
     result = train(TrainConfig(**args), verbose=True)
     fact_log = result.pop("fact_log", None)
+    model_states = fact_log.pop("model_states", None) if fact_log is not None else None
     summary = {k: v for k, v in result.items() if k not in ("history", "config")}
     print(json.dumps(summary, indent=2))
     if out is not None:
@@ -227,6 +270,9 @@ def main() -> None:
         if fact_log is not None:
             # Tensors are too large for the JSON; saved next to it.
             torch.save(fact_log, out.with_suffix(".facts.pt"))
+        if model_states is not None:
+            # One state dict per snapshot, in the order of fact_log["epochs"].
+            torch.save(model_states, out.with_suffix(".models.pt"))
 
 
 if __name__ == "__main__":

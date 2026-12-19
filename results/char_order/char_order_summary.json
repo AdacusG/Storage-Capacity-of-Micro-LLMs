@@ -1,0 +1,1026 @@
+{
+  "normal": [
+    {
+      "init_seed": 0,
+      "paths": {
+        "pos1 first": 916,
+        "pos2 first": 3146,
+        "both at once": 1406
+      },
+      "pos_bits": [
+        25130.740707253906,
+        44670.134146893935
+      ],
+      "accuracy": [
+        {
+          "epoch": 0,
+          "pos1": 0.0372,
+          "pos2": 0.0407
+        },
+        {
+          "epoch": 100,
+          "pos1": 0.197,
+          "pos2": 0.5377
+        },
+        {
+          "epoch": 200,
+          "pos1": 0.2736,
+          "pos2": 0.7236
+        },
+        {
+          "epoch": 300,
+          "pos1": 0.3277,
+          "pos2": 0.8197
+        },
+        {
+          "epoch": 400,
+          "pos1": 0.3586,
+          "pos2": 0.86
+        },
+        {
+          "epoch": 500,
+          "pos1": 0.4025,
+          "pos2": 0.9108
+        },
+        {
+          "epoch": 600,
+          "pos1": 0.456,
+          "pos2": 0.9374
+        },
+        {
+          "epoch": 700,
+          "pos1": 0.4878,
+          "pos2": 0.9453
+        },
+        {
+          "epoch": 800,
+          "pos1": 0.5181,
+          "pos2": 0.9516
+        },
+        {
+          "epoch": 900,
+          "pos1": 0.548,
+          "pos2": 0.9582
+        },
+        {
+          "epoch": 1000,
+          "pos1": 0.5635,
+          "pos2": 0.9609
+        }
+      ],
+      "test_a": [
+        {
+          "epoch": 0,
+          "pos2_acc_true_pos1": 0.0407,
+          "pos2_acc_wrong_pos1": 0.038172000000000005,
+          "pos2_bits_true_pos1": -0.06680833246642905,
+          "pos2_bits_wrong_pos1": -0.06720381529438751,
+          "known_pos2_kept_with_wrong_pos1": 0.007862407862407862,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 100,
+          "pos2_acc_true_pos1": 0.5377000000000001,
+          "pos2_acc_wrong_pos1": 0.057684000000000006,
+          "pos2_bits_true_pos1": 2.450300610951056,
+          "pos2_bits_wrong_pos1": -2.5609685676823273,
+          "known_pos2_kept_with_wrong_pos1": 0.06724939557374,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 200,
+          "pos2_acc_true_pos1": 0.7236,
+          "pos2_acc_wrong_pos1": 0.056704,
+          "pos2_bits_true_pos1": 3.389700505545651,
+          "pos2_bits_wrong_pos1": -7.390090797368647,
+          "known_pos2_kept_with_wrong_pos1": 0.06092316196793809,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 300,
+          "pos2_acc_true_pos1": 0.8197,
+          "pos2_acc_wrong_pos1": 0.05592800000000001,
+          "pos2_bits_true_pos1": 3.803895511253723,
+          "pos2_bits_wrong_pos1": -11.217137381527992,
+          "known_pos2_kept_with_wrong_pos1": 0.05823106014395511,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 400,
+          "pos2_acc_true_pos1": 0.86,
+          "pos2_acc_wrong_pos1": 0.055420000000000004,
+          "pos2_bits_true_pos1": 3.9960095751088494,
+          "pos2_bits_wrong_pos1": -14.790099489837425,
+          "known_pos2_kept_with_wrong_pos1": 0.05711627906976745,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 500,
+          "pos2_acc_true_pos1": 0.9108,
+          "pos2_acc_wrong_pos1": 0.055388000000000014,
+          "pos2_bits_true_pos1": 4.204165803500128,
+          "pos2_bits_wrong_pos1": -17.88607935810074,
+          "known_pos2_kept_with_wrong_pos1": 0.05669301712779974,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 600,
+          "pos2_acc_true_pos1": 0.9374,
+          "pos2_acc_wrong_pos1": 0.054988,
+          "pos2_bits_true_pos1": 4.332982140228049,
+          "pos2_bits_wrong_pos1": -20.982343115857695,
+          "known_pos2_kept_with_wrong_pos1": 0.056005973970556865,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 700,
+          "pos2_acc_true_pos1": 0.9453,
+          "pos2_acc_wrong_pos1": 0.05466800000000001,
+          "pos2_bits_true_pos1": 4.369554521894856,
+          "pos2_bits_wrong_pos1": -23.9641768999668,
+          "known_pos2_kept_with_wrong_pos1": 0.05539405479741882,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 800,
+          "pos2_acc_true_pos1": 0.9516,
+          "pos2_acc_wrong_pos1": 0.054231999999999995,
+          "pos2_bits_true_pos1": 4.4103890649946065,
+          "pos2_bits_wrong_pos1": -26.49390806614665,
+          "known_pos2_kept_with_wrong_pos1": 0.05487599831862128,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 900,
+          "pos2_acc_true_pos1": 0.9582,
+          "pos2_acc_wrong_pos1": 0.053776000000000004,
+          "pos2_bits_true_pos1": 4.444669995003543,
+          "pos2_bits_wrong_pos1": -28.742169092081692,
+          "known_pos2_kept_with_wrong_pos1": 0.0542350240033396,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 1000,
+          "pos2_acc_true_pos1": 0.9609000000000001,
+          "pos2_acc_wrong_pos1": 0.05372800000000001,
+          "pos2_bits_true_pos1": 4.467013397877087,
+          "pos2_bits_wrong_pos1": -30.501484741167737,
+          "known_pos2_kept_with_wrong_pos1": 0.05409095639504631,
+          "known_pos2_right_for_every_pos1": 0.0
+        }
+      ]
+    },
+    {
+      "init_seed": 1,
+      "paths": {
+        "pos2 first": 3357,
+        "both at once": 1822,
+        "pos1 first": 1077
+      },
+      "pos_bits": [
+        28514.700941669515,
+        45083.52107660354
+      ],
+      "accuracy": [
+        {
+          "epoch": 0,
+          "pos1": 0.0,
+          "pos2": 0.0414
+        },
+        {
+          "epoch": 100,
+          "pos1": 0.2289,
+          "pos2": 0.553
+        },
+        {
+          "epoch": 200,
+          "pos1": 0.3274,
+          "pos2": 0.7513
+        },
+        {
+          "epoch": 300,
+          "pos1": 0.3893,
+          "pos2": 0.8238
+        },
+        {
+          "epoch": 400,
+          "pos1": 0.4376,
+          "pos2": 0.8762
+        },
+        {
+          "epoch": 500,
+          "pos1": 0.469,
+          "pos2": 0.892
+        },
+        {
+          "epoch": 600,
+          "pos1": 0.5291,
+          "pos2": 0.9387
+        },
+        {
+          "epoch": 700,
+          "pos1": 0.5207,
+          "pos2": 0.9018
+        },
+        {
+          "epoch": 800,
+          "pos1": 0.5616,
+          "pos2": 0.9184
+        },
+        {
+          "epoch": 900,
+          "pos1": 0.6209,
+          "pos2": 0.9682
+        },
+        {
+          "epoch": 1000,
+          "pos1": 0.6384,
+          "pos2": 0.9711
+        }
+      ],
+      "test_a": [
+        {
+          "epoch": 0,
+          "pos2_acc_true_pos1": 0.0414,
+          "pos2_acc_wrong_pos1": 0.038336,
+          "pos2_bits_true_pos1": -0.06219885959476415,
+          "pos2_bits_wrong_pos1": -0.0655041748059212,
+          "known_pos2_kept_with_wrong_pos1": 0.00608695652173913,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 100,
+          "pos2_acc_true_pos1": 0.553,
+          "pos2_acc_wrong_pos1": 0.06871600000000001,
+          "pos2_bits_true_pos1": 2.5041940374201266,
+          "pos2_bits_wrong_pos1": -2.2692526147711374,
+          "known_pos2_kept_with_wrong_pos1": 0.0832260397830018,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 200,
+          "pos2_acc_true_pos1": 0.7513000000000001,
+          "pos2_acc_wrong_pos1": 0.0659,
+          "pos2_bits_true_pos1": 3.4871557660113903,
+          "pos2_bits_wrong_pos1": -6.333356208385398,
+          "known_pos2_kept_with_wrong_pos1": 0.07108212431784906,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 300,
+          "pos2_acc_true_pos1": 0.8238000000000001,
+          "pos2_acc_wrong_pos1": 0.065,
+          "pos2_bits_true_pos1": 3.8194720960093083,
+          "pos2_bits_wrong_pos1": -9.679117949255046,
+          "known_pos2_kept_with_wrong_pos1": 0.06840495265841223,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 400,
+          "pos2_acc_true_pos1": 0.8762000000000001,
+          "pos2_acc_wrong_pos1": 0.063728,
+          "pos2_bits_true_pos1": 4.058110932416284,
+          "pos2_bits_wrong_pos1": -12.82040438229554,
+          "known_pos2_kept_with_wrong_pos1": 0.06585711024880164,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 500,
+          "pos2_acc_true_pos1": 0.892,
+          "pos2_acc_wrong_pos1": 0.06337200000000001,
+          "pos2_bits_true_pos1": 4.140405363608794,
+          "pos2_bits_wrong_pos1": -16.07147901943486,
+          "known_pos2_kept_with_wrong_pos1": 0.0650493273542601,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 600,
+          "pos2_acc_true_pos1": 0.9387000000000001,
+          "pos2_acc_wrong_pos1": 0.06298,
+          "pos2_bits_true_pos1": 4.334691364995396,
+          "pos2_bits_wrong_pos1": -19.372010679090373,
+          "known_pos2_kept_with_wrong_pos1": 0.06413124533929904,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 700,
+          "pos2_acc_true_pos1": 0.9018,
+          "pos2_acc_wrong_pos1": 0.06216000000000001,
+          "pos2_bits_true_pos1": 4.215550101121242,
+          "pos2_bits_wrong_pos1": -22.26877042490955,
+          "known_pos2_kept_with_wrong_pos1": 0.06374362386338434,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 800,
+          "pos2_acc_true_pos1": 0.9184,
+          "pos2_acc_wrong_pos1": 0.06116800000000001,
+          "pos2_bits_true_pos1": 4.2915177432848655,
+          "pos2_bits_wrong_pos1": -25.149301474682357,
+          "known_pos2_kept_with_wrong_pos1": 0.06248693379790941,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 900,
+          "pos2_acc_true_pos1": 0.9682000000000001,
+          "pos2_acc_wrong_pos1": 0.06101200000000002,
+          "pos2_bits_true_pos1": 4.491239496193581,
+          "pos2_bits_wrong_pos1": -27.474114912509012,
+          "known_pos2_kept_with_wrong_pos1": 0.061557529436066925,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 1000,
+          "pos2_acc_true_pos1": 0.9711000000000001,
+          "pos2_acc_wrong_pos1": 0.060955999999999996,
+          "pos2_bits_true_pos1": 4.508352091738679,
+          "pos2_bits_wrong_pos1": -29.1591363905092,
+          "known_pos2_kept_with_wrong_pos1": 0.061427247451343835,
+          "known_pos2_right_for_every_pos1": 0.0
+        }
+      ]
+    },
+    {
+      "init_seed": 2,
+      "paths": {
+        "both at once": 1752,
+        "pos2 first": 3582,
+        "pos1 first": 1197
+      },
+      "pos_bits": [
+        30223.234931948893,
+        44855.175715787176
+      ],
+      "accuracy": [
+        {
+          "epoch": 0,
+          "pos1": 0.0,
+          "pos2": 0.04
+        },
+        {
+          "epoch": 100,
+          "pos1": 0.2212,
+          "pos2": 0.5155
+        },
+        {
+          "epoch": 200,
+          "pos1": 0.3405,
+          "pos2": 0.7222
+        },
+        {
+          "epoch": 300,
+          "pos1": 0.4026,
+          "pos2": 0.8087
+        },
+        {
+          "epoch": 400,
+          "pos1": 0.4368,
+          "pos2": 0.8502
+        },
+        {
+          "epoch": 500,
+          "pos1": 0.4765,
+          "pos2": 0.8872
+        },
+        {
+          "epoch": 600,
+          "pos1": 0.5386,
+          "pos2": 0.9278
+        },
+        {
+          "epoch": 700,
+          "pos1": 0.5855,
+          "pos2": 0.9535
+        },
+        {
+          "epoch": 800,
+          "pos1": 0.6244,
+          "pos2": 0.9656
+        },
+        {
+          "epoch": 900,
+          "pos1": 0.6474,
+          "pos2": 0.9668
+        },
+        {
+          "epoch": 1000,
+          "pos1": 0.67,
+          "pos2": 0.9723
+        }
+      ],
+      "test_a": [
+        {
+          "epoch": 0,
+          "pos2_acc_true_pos1": 0.04,
+          "pos2_acc_wrong_pos1": 0.037872,
+          "pos2_bits_true_pos1": -0.06561482488771476,
+          "pos2_bits_wrong_pos1": -0.06764204192327102,
+          "known_pos2_kept_with_wrong_pos1": 0.09110000000000001,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 100,
+          "pos2_acc_true_pos1": 0.5155000000000001,
+          "pos2_acc_wrong_pos1": 0.058964,
+          "pos2_bits_true_pos1": 2.322464375978848,
+          "pos2_bits_wrong_pos1": -2.2119315167011733,
+          "known_pos2_kept_with_wrong_pos1": 0.07020756547041707,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 200,
+          "pos2_acc_true_pos1": 0.7222000000000001,
+          "pos2_acc_wrong_pos1": 0.057804,
+          "pos2_bits_true_pos1": 3.3628107692776665,
+          "pos2_bits_wrong_pos1": -6.253071682194263,
+          "known_pos2_kept_with_wrong_pos1": 0.06218775962337303,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 300,
+          "pos2_acc_true_pos1": 0.8087000000000001,
+          "pos2_acc_wrong_pos1": 0.057552,
+          "pos2_bits_true_pos1": 3.781278577499661,
+          "pos2_bits_wrong_pos1": -9.583320886496514,
+          "known_pos2_kept_with_wrong_pos1": 0.060106343514282186,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 400,
+          "pos2_acc_true_pos1": 0.8502000000000001,
+          "pos2_acc_wrong_pos1": 0.055756,
+          "pos2_bits_true_pos1": 3.951864298727818,
+          "pos2_bits_wrong_pos1": -12.598617497840017,
+          "known_pos2_kept_with_wrong_pos1": 0.05766172665255234,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 500,
+          "pos2_acc_true_pos1": 0.8872,
+          "pos2_acc_wrong_pos1": 0.055664,
+          "pos2_bits_true_pos1": 4.112146623023027,
+          "pos2_bits_wrong_pos1": -15.635695999726561,
+          "known_pos2_kept_with_wrong_pos1": 0.05698376916140667,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 600,
+          "pos2_acc_true_pos1": 0.9278000000000001,
+          "pos2_acc_wrong_pos1": 0.05522800000000001,
+          "pos2_bits_true_pos1": 4.285318853637026,
+          "pos2_bits_wrong_pos1": -18.930264426335057,
+          "known_pos2_kept_with_wrong_pos1": 0.05589997844363009,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 700,
+          "pos2_acc_true_pos1": 0.9535,
+          "pos2_acc_wrong_pos1": 0.054748000000000005,
+          "pos2_bits_true_pos1": 4.385782193864064,
+          "pos2_bits_wrong_pos1": -22.047065579298557,
+          "known_pos2_kept_with_wrong_pos1": 0.05508547456738332,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 800,
+          "pos2_acc_true_pos1": 0.9656,
+          "pos2_acc_wrong_pos1": 0.054520000000000006,
+          "pos2_bits_true_pos1": 4.446726532466644,
+          "pos2_bits_wrong_pos1": -24.913969358212245,
+          "known_pos2_kept_with_wrong_pos1": 0.054834299917149956,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 900,
+          "pos2_acc_true_pos1": 0.9668,
+          "pos2_acc_wrong_pos1": 0.05366400000000001,
+          "pos2_bits_true_pos1": 4.447319637161343,
+          "pos2_bits_wrong_pos1": -27.163172240911205,
+          "known_pos2_kept_with_wrong_pos1": 0.05404220107571369,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 1000,
+          "pos2_acc_true_pos1": 0.9723,
+          "pos2_acc_wrong_pos1": 0.05363600000000002,
+          "pos2_bits_true_pos1": 4.485517555923884,
+          "pos2_bits_wrong_pos1": -28.883702863632493,
+          "known_pos2_kept_with_wrong_pos1": 0.05382289416846652,
+          "known_pos2_right_for_every_pos1": 0.0
+        }
+      ]
+    }
+  ],
+  "reversed": [
+    {
+      "init_seed": 0,
+      "paths": {
+        "pos2 first": 3073,
+        "both at once": 1981,
+        "pos1 first": 1608
+      },
+      "pos_bits": [
+        31627.98849784236,
+        42626.8043124106
+      ],
+      "accuracy": [
+        {
+          "epoch": 0,
+          "pos1": 0.0411,
+          "pos2": 0.0413
+        },
+        {
+          "epoch": 100,
+          "pos1": 0.2819,
+          "pos2": 0.48
+        },
+        {
+          "epoch": 200,
+          "pos1": 0.392,
+          "pos2": 0.6435
+        },
+        {
+          "epoch": 300,
+          "pos1": 0.4544,
+          "pos2": 0.7224
+        },
+        {
+          "epoch": 400,
+          "pos1": 0.4938,
+          "pos2": 0.7812
+        },
+        {
+          "epoch": 500,
+          "pos1": 0.5615,
+          "pos2": 0.8473
+        },
+        {
+          "epoch": 600,
+          "pos1": 0.5906,
+          "pos2": 0.8719
+        },
+        {
+          "epoch": 700,
+          "pos1": 0.6352,
+          "pos2": 0.8936
+        },
+        {
+          "epoch": 800,
+          "pos1": 0.6696,
+          "pos2": 0.9141
+        },
+        {
+          "epoch": 900,
+          "pos1": 0.6917,
+          "pos2": 0.9221
+        },
+        {
+          "epoch": 1000,
+          "pos1": 0.7038,
+          "pos2": 0.9281
+        }
+      ],
+      "test_a": [
+        {
+          "epoch": 0,
+          "pos2_acc_true_pos1": 0.0413,
+          "pos2_acc_wrong_pos1": 0.03834400000000001,
+          "pos2_bits_true_pos1": -0.06415671977187018,
+          "pos2_bits_wrong_pos1": -0.06558234703542283,
+          "known_pos2_kept_with_wrong_pos1": 0.009104116222760292,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 100,
+          "pos2_acc_true_pos1": 0.48000000000000004,
+          "pos2_acc_wrong_pos1": 0.055476000000000004,
+          "pos2_bits_true_pos1": 2.1424254890068575,
+          "pos2_bits_wrong_pos1": -2.053309743012037,
+          "known_pos2_kept_with_wrong_pos1": 0.06643333333333333,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 200,
+          "pos2_acc_true_pos1": 0.6435000000000001,
+          "pos2_acc_wrong_pos1": 0.054372000000000004,
+          "pos2_bits_true_pos1": 2.9936811770987473,
+          "pos2_bits_wrong_pos1": -5.362597004933771,
+          "known_pos2_kept_with_wrong_pos1": 0.05967987567987568,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 300,
+          "pos2_acc_true_pos1": 0.7224,
+          "pos2_acc_wrong_pos1": 0.05491600000000001,
+          "pos2_bits_true_pos1": 3.366447128811098,
+          "pos2_bits_wrong_pos1": -7.959111832725883,
+          "known_pos2_kept_with_wrong_pos1": 0.05867109634551495,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 400,
+          "pos2_acc_true_pos1": 0.7812,
+          "pos2_acc_wrong_pos1": 0.05369600000000001,
+          "pos2_bits_true_pos1": 3.6153951261021344,
+          "pos2_bits_wrong_pos1": -10.764822915751628,
+          "known_pos2_kept_with_wrong_pos1": 0.05601126472094214,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 500,
+          "pos2_acc_true_pos1": 0.8473,
+          "pos2_acc_wrong_pos1": 0.053448,
+          "pos2_bits_true_pos1": 3.871593707391192,
+          "pos2_bits_wrong_pos1": -13.452542064521456,
+          "known_pos2_kept_with_wrong_pos1": 0.055031275817302015,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 600,
+          "pos2_acc_true_pos1": 0.8719,
+          "pos2_acc_wrong_pos1": 0.05256800000000001,
+          "pos2_bits_true_pos1": 3.9852737754700387,
+          "pos2_bits_wrong_pos1": -16.420236849421105,
+          "known_pos2_kept_with_wrong_pos1": 0.053873150590664075,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 700,
+          "pos2_acc_true_pos1": 0.8936000000000001,
+          "pos2_acc_wrong_pos1": 0.052264,
+          "pos2_bits_true_pos1": 4.07827861262971,
+          "pos2_bits_wrong_pos1": -19.256148433389967,
+          "known_pos2_kept_with_wrong_pos1": 0.05337063563115488,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 800,
+          "pos2_acc_true_pos1": 0.9141,
+          "pos2_acc_wrong_pos1": 0.05184400000000001,
+          "pos2_bits_true_pos1": 4.174297491152558,
+          "pos2_bits_wrong_pos1": -21.85391835103564,
+          "known_pos2_kept_with_wrong_pos1": 0.05276446778251832,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 900,
+          "pos2_acc_true_pos1": 0.9221,
+          "pos2_acc_wrong_pos1": 0.05180000000000001,
+          "pos2_bits_true_pos1": 4.232681902143087,
+          "pos2_bits_wrong_pos1": -24.04713661970287,
+          "known_pos2_kept_with_wrong_pos1": 0.052658063116798624,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 1000,
+          "pos2_acc_true_pos1": 0.9281,
+          "pos2_acc_wrong_pos1": 0.051912000000000014,
+          "pos2_bits_true_pos1": 4.262680416142837,
+          "pos2_bits_wrong_pos1": -25.807869679057802,
+          "known_pos2_kept_with_wrong_pos1": 0.05261071005279603,
+          "known_pos2_right_for_every_pos1": 0.0
+        }
+      ]
+    },
+    {
+      "init_seed": 1,
+      "paths": {
+        "pos1 first": 436,
+        "pos2 first": 3617,
+        "both at once": 941
+      },
+      "pos_bits": [
+        22131.0090035057,
+        46099.44931865054
+      ],
+      "accuracy": [
+        {
+          "epoch": 0,
+          "pos1": 0.0,
+          "pos2": 0.0421
+        },
+        {
+          "epoch": 100,
+          "pos1": 0.1257,
+          "pos2": 0.5977
+        },
+        {
+          "epoch": 200,
+          "pos1": 0.1739,
+          "pos2": 0.8114
+        },
+        {
+          "epoch": 300,
+          "pos1": 0.2118,
+          "pos2": 0.8909
+        },
+        {
+          "epoch": 400,
+          "pos1": 0.2548,
+          "pos2": 0.9203
+        },
+        {
+          "epoch": 500,
+          "pos1": 0.2994,
+          "pos2": 0.9608
+        },
+        {
+          "epoch": 600,
+          "pos1": 0.334,
+          "pos2": 0.9532
+        },
+        {
+          "epoch": 700,
+          "pos1": 0.3944,
+          "pos2": 0.9763
+        },
+        {
+          "epoch": 800,
+          "pos1": 0.4413,
+          "pos2": 0.9905
+        },
+        {
+          "epoch": 900,
+          "pos1": 0.4779,
+          "pos2": 0.9925
+        },
+        {
+          "epoch": 1000,
+          "pos1": 0.5017,
+          "pos2": 0.9928
+        }
+      ],
+      "test_a": [
+        {
+          "epoch": 0,
+          "pos2_acc_true_pos1": 0.042100000000000005,
+          "pos2_acc_wrong_pos1": 0.038267999999999996,
+          "pos2_bits_true_pos1": -0.06342699989152502,
+          "pos2_bits_wrong_pos1": -0.06689601861210726,
+          "known_pos2_kept_with_wrong_pos1": 0.007315914489311164,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 100,
+          "pos2_acc_true_pos1": 0.5977,
+          "pos2_acc_wrong_pos1": 0.059876,
+          "pos2_bits_true_pos1": 2.7354915844561853,
+          "pos2_bits_wrong_pos1": -2.8523586133386303,
+          "known_pos2_kept_with_wrong_pos1": 0.0683888238246612,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 200,
+          "pos2_acc_true_pos1": 0.8114,
+          "pos2_acc_wrong_pos1": 0.05838000000000001,
+          "pos2_bits_true_pos1": 3.78257925963366,
+          "pos2_bits_wrong_pos1": -8.362029760336856,
+          "known_pos2_kept_with_wrong_pos1": 0.06076411141237367,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 300,
+          "pos2_acc_true_pos1": 0.8909,
+          "pos2_acc_wrong_pos1": 0.057112,
+          "pos2_bits_true_pos1": 4.141318730703987,
+          "pos2_bits_wrong_pos1": -12.331210746063979,
+          "known_pos2_kept_with_wrong_pos1": 0.05842182063082277,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 400,
+          "pos2_acc_true_pos1": 0.9203,
+          "pos2_acc_wrong_pos1": 0.056428,
+          "pos2_bits_true_pos1": 4.294270209618964,
+          "pos2_bits_wrong_pos1": -15.827282414526877,
+          "known_pos2_kept_with_wrong_pos1": 0.05718570031511464,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 500,
+          "pos2_acc_true_pos1": 0.9608000000000001,
+          "pos2_acc_wrong_pos1": 0.057000000000000016,
+          "pos2_bits_true_pos1": 4.460097607219691,
+          "pos2_bits_wrong_pos1": -18.93238394319278,
+          "known_pos2_kept_with_wrong_pos1": 0.05740632805995005,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 600,
+          "pos2_acc_true_pos1": 0.9532,
+          "pos2_acc_wrong_pos1": 0.05546400000000001,
+          "pos2_bits_true_pos1": 4.451263011980176,
+          "pos2_bits_wrong_pos1": -21.86370598528094,
+          "known_pos2_kept_with_wrong_pos1": 0.05588753671842216,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 700,
+          "pos2_acc_true_pos1": 0.9763000000000001,
+          "pos2_acc_wrong_pos1": 0.056124,
+          "pos2_bits_true_pos1": 4.531651860047873,
+          "pos2_bits_wrong_pos1": -24.81862226830492,
+          "known_pos2_kept_with_wrong_pos1": 0.056265492164293766,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 800,
+          "pos2_acc_true_pos1": 0.9905,
+          "pos2_acc_wrong_pos1": 0.05516000000000001,
+          "pos2_bits_true_pos1": 4.6003178718401285,
+          "pos2_bits_wrong_pos1": -27.11765776295222,
+          "known_pos2_kept_with_wrong_pos1": 0.055269056032306925,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 900,
+          "pos2_acc_true_pos1": 0.9925,
+          "pos2_acc_wrong_pos1": 0.054824000000000005,
+          "pos2_bits_true_pos1": 4.61073035498503,
+          "pos2_bits_wrong_pos1": -29.09674723781727,
+          "known_pos2_kept_with_wrong_pos1": 0.05491586901763224,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 1000,
+          "pos2_acc_true_pos1": 0.9928,
+          "pos2_acc_wrong_pos1": 0.05444,
+          "pos2_bits_true_pos1": 4.609944914656556,
+          "pos2_bits_wrong_pos1": -30.642893326436432,
+          "known_pos2_kept_with_wrong_pos1": 0.05452457695406929,
+          "known_pos2_right_for_every_pos1": 0.0
+        }
+      ]
+    },
+    {
+      "init_seed": 2,
+      "paths": {
+        "pos2 first": 3341,
+        "pos1 first": 989,
+        "both at once": 1648
+      },
+      "pos_bits": [
+        27464.686885807518,
+        44387.91728438152
+      ],
+      "accuracy": [
+        {
+          "epoch": 0,
+          "pos1": 0.0,
+          "pos2": 0.0394
+        },
+        {
+          "epoch": 100,
+          "pos1": 0.202,
+          "pos2": 0.5311
+        },
+        {
+          "epoch": 200,
+          "pos1": 0.3081,
+          "pos2": 0.7302
+        },
+        {
+          "epoch": 300,
+          "pos1": 0.352,
+          "pos2": 0.7919
+        },
+        {
+          "epoch": 400,
+          "pos1": 0.3974,
+          "pos2": 0.8469
+        },
+        {
+          "epoch": 500,
+          "pos1": 0.4411,
+          "pos2": 0.8839
+        },
+        {
+          "epoch": 600,
+          "pos1": 0.4548,
+          "pos2": 0.8646
+        },
+        {
+          "epoch": 700,
+          "pos1": 0.5402,
+          "pos2": 0.9481
+        },
+        {
+          "epoch": 800,
+          "pos1": 0.5722,
+          "pos2": 0.9551
+        },
+        {
+          "epoch": 900,
+          "pos1": 0.6008,
+          "pos2": 0.9614
+        },
+        {
+          "epoch": 1000,
+          "pos1": 0.6114,
+          "pos2": 0.9635
+        }
+      ],
+      "test_a": [
+        {
+          "epoch": 0,
+          "pos2_acc_true_pos1": 0.039400000000000004,
+          "pos2_acc_wrong_pos1": 0.03818,
+          "pos2_bits_true_pos1": -0.06689881935478889,
+          "pos2_bits_wrong_pos1": -0.0681998290163285,
+          "known_pos2_kept_with_wrong_pos1": 0.09370558375634518,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 100,
+          "pos2_acc_true_pos1": 0.5311,
+          "pos2_acc_wrong_pos1": 0.058232000000000006,
+          "pos2_bits_true_pos1": 2.406133989738538,
+          "pos2_bits_wrong_pos1": -2.255943532531047,
+          "known_pos2_kept_with_wrong_pos1": 0.06907173790246658,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 200,
+          "pos2_acc_true_pos1": 0.7302000000000001,
+          "pos2_acc_wrong_pos1": 0.056752000000000004,
+          "pos2_bits_true_pos1": 3.391983488373622,
+          "pos2_bits_wrong_pos1": -6.563392049498126,
+          "known_pos2_kept_with_wrong_pos1": 0.06019720624486442,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 300,
+          "pos2_acc_true_pos1": 0.7919,
+          "pos2_acc_wrong_pos1": 0.055811999999999994,
+          "pos2_bits_true_pos1": 3.6974198846336996,
+          "pos2_bits_wrong_pos1": -9.934855361736409,
+          "known_pos2_kept_with_wrong_pos1": 0.05866902386664983,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 400,
+          "pos2_acc_true_pos1": 0.8469,
+          "pos2_acc_wrong_pos1": 0.05563599999999999,
+          "pos2_bits_true_pos1": 3.947482970244913,
+          "pos2_bits_wrong_pos1": -13.326844569406548,
+          "known_pos2_kept_with_wrong_pos1": 0.05708820403825718,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 500,
+          "pos2_acc_true_pos1": 0.8839,
+          "pos2_acc_wrong_pos1": 0.05516800000000001,
+          "pos2_bits_true_pos1": 4.097388914705186,
+          "pos2_bits_wrong_pos1": -16.270609526611224,
+          "known_pos2_kept_with_wrong_pos1": 0.056544858015612626,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 600,
+          "pos2_acc_true_pos1": 0.8646,
+          "pos2_acc_wrong_pos1": 0.05436800000000001,
+          "pos2_bits_true_pos1": 4.03442551367375,
+          "pos2_bits_wrong_pos1": -19.334883007441988,
+          "known_pos2_kept_with_wrong_pos1": 0.05551237566504742,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 700,
+          "pos2_acc_true_pos1": 0.9481,
+          "pos2_acc_wrong_pos1": 0.054096000000000005,
+          "pos2_bits_true_pos1": 4.366923906190816,
+          "pos2_bits_wrong_pos1": -22.654561817082048,
+          "known_pos2_kept_with_wrong_pos1": 0.05463980592764476,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 800,
+          "pos2_acc_true_pos1": 0.9551000000000001,
+          "pos2_acc_wrong_pos1": 0.053332,
+          "pos2_bits_true_pos1": 4.403101500282011,
+          "pos2_bits_wrong_pos1": -25.332358781712575,
+          "known_pos2_kept_with_wrong_pos1": 0.05380797822217569,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 900,
+          "pos2_acc_true_pos1": 0.9614,
+          "pos2_acc_wrong_pos1": 0.05296800000000001,
+          "pos2_bits_true_pos1": 4.436939366150611,
+          "pos2_bits_wrong_pos1": -27.458775193225385,
+          "known_pos2_kept_with_wrong_pos1": 0.05328895360931975,
+          "known_pos2_right_for_every_pos1": 0.0
+        },
+        {
+          "epoch": 1000,
+          "pos2_acc_true_pos1": 0.9635,
+          "pos2_acc_wrong_pos1": 0.052672000000000004,
+          "pos2_bits_true_pos1": 4.438791712391697,
+          "pos2_bits_wrong_pos1": -29.09743459731338,
+          "known_pos2_kept_with_wrong_pos1": 0.05308562532433836,
+          "known_pos2_right_for_every_pos1": 0.0
+        }
+      ]
+    }
+  ]
+}
